@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocsQA</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 20px;color:#14181b;background:#f4f6f5}
+  h1{font-size:28px;margin:0 0 4px}
+  p.sub{color:#5c676e;margin:0 0 24px}
+  form{display:flex;gap:8px}
+  input{flex:1;padding:12px 14px;border:1px solid #dce2df;border-radius:10px;font-size:16px}
+  button{padding:12px 18px;border:0;border-radius:10px;background:#14181b;color:#fff;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.5}
+  .answer{background:#fff;border:1px solid #dce2df;border-radius:12px;padding:18px;margin-top:20px;line-height:1.55}
+  .refused{color:#8a5a00}
+  .src{font-size:14px;color:#5c676e;border-top:1px solid #eef1f0;padding-top:10px;margin-top:10px}
+  .src b{color:#14181b}
+  .err{color:#b3261e}
+</style>
+</head>
+<body>
+  <h1>DocsQA</h1>
+  <p class="sub">Ask a question about the documents. Answers cite their sources, and the app says so when the answer isn't there.</p>
+  <form id="f">
+    <input id="q" placeholder="e.g. How many days of annual leave do staff get?" autocomplete="off" required minlength="3">
+    <button id="b">Ask</button>
+  </form>
+  <div id="out"></div>
+<script>
+const f=document.getElementById('f'),q=document.getElementById('q'),b=document.getElementById('b'),out=document.getElementById('out');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); b.disabled=true; out.innerHTML='<div class="answer">Thinking...</div>';
+  try{
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q.value})});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.detail||'Request failed');
+    const srcs=d.sources.map(s=>`<div class="src"><b>[${s.number}] ${esc(s.source)}, page ${s.page}</b> (relevance ${s.score})<br>${esc(s.snippet)}...</div>`).join('');
+    out.innerHTML=`<div class="answer ${d.refused?'refused':''}">${esc(d.answer)}${srcs}</div>`;
+  }catch(err){out.innerHTML=`<div class="answer err">${esc(err.message)}</div>`}
+  finally{b.disabled=false}
+});
+</script>
+</body>
+</html>

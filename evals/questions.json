@@ -1,0 +1,14 @@
+[
+  {"question": "How many days of annual leave do full-time staff get?", "expected_source": "hr-handbook.md", "expected_keywords": ["20"], "answerable": true},
+  {"question": "How many unused leave days can be carried over?", "expected_source": "hr-handbook.md", "expected_keywords": ["5"], "answerable": true},
+  {"question": "When is a doctor's note needed for sick leave?", "expected_source": "hr-handbook.md", "expected_keywords": ["two"], "answerable": true},
+  {"question": "How long is paternity leave?", "expected_source": "hr-handbook.md", "expected_keywords": ["2 weeks"], "answerable": true},
+  {"question": "How quickly are expense claims reimbursed?", "expected_source": "hr-handbook.md", "expected_keywords": ["14"], "answerable": true},
+  {"question": "What is the minimum password length?", "expected_source": "it-security.md", "expected_keywords": ["14"], "answerable": true},
+  {"question": "After how many minutes must laptop screens lock?", "expected_source": "it-security.md", "expected_keywords": ["5"], "answerable": true},
+  {"question": "Within what time must phishing emails be reported?", "expected_source": "it-security.md", "expected_keywords": ["1 hour"], "answerable": true},
+  {"question": "Which services require multi-factor authentication?", "expected_source": "it-security.md", "expected_keywords": ["email"], "answerable": true},
+  {"question": "What is the company's pension contribution rate?", "expected_source": null, "expected_keywords": [], "answerable": false},
+  {"question": "Who is the chief executive officer?", "expected_source": null, "expected_keywords": [], "answerable": false},
+  {"question": "Does the office have a gym?", "expected_source": null, "expected_keywords": [], "answerable": false}
+]
