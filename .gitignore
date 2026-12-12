@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# Uploaded documents: keep only the sample docs in git
+data/docs/*
+!data/docs/hr-handbook.md
+!data/docs/it-security.md

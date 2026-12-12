@@ -19,7 +19,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 
 from app.config import settings
-from app.embeddings import get_embeddings
+from app.ingest import open_store
 
 log = logging.getLogger("uvicorn.error")
 
@@ -61,12 +61,7 @@ class Result:
 
 @lru_cache(maxsize=1)
 def get_store() -> Chroma:
-    return Chroma(
-        collection_name=settings.collection,
-        embedding_function=get_embeddings(),
-        persist_directory=str(settings.db_dir),
-        collection_metadata={"hnsw:space": "cosine"},
-    )
+    return open_store()
 
 
 @lru_cache(maxsize=1)

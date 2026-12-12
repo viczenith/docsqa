@@ -1,11 +1,18 @@
 import os
 import re
+import shutil
+import tempfile
+from pathlib import Path
 
 import pytest
 
-# Tests run offline: hash embeddings, a temporary vector store, no LLM calls
+# Tests run offline: hash embeddings, temporary folders, no LLM calls
+_TMP = Path(tempfile.mkdtemp(prefix="docsqa-tests-"))
+shutil.copytree(Path(__file__).parent.parent / "data" / "docs", _TMP / "docs")
 os.environ["EMBEDDINGS"] = "hash"
 os.environ["MIN_RELEVANCE"] = "0.2"
+os.environ["DOCS_DIR"] = str(_TMP / "docs")
+os.environ["DB_DIR"] = str(_TMP / "chroma")
 
 from langchain_core.runnables import RunnableLambda  # noqa: E402
 
