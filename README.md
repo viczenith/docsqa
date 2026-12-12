@@ -2,6 +2,8 @@
 
 Ask questions about your own documents and get short answers that cite where they came from. If the documents don't cover the question, it says so instead of guessing.
 
+Drag a PDF, Markdown or text file into the page, and it's indexed in seconds and ready to question.
+
 Built with FastAPI, LangChain, ChromaDB and any OpenAI-compatible model.
 
 ## How it works
@@ -42,7 +44,7 @@ pip install -r requirements.txt
 cp .env.example .env             # add your LLM_API_KEY (Windows: copy .env.example .env)
 
 python -m app.ingest             # index data/docs
-uvicorn app.main:app --reload    # open http://localhost:8000
+uvicorn app.main:app             # open http://localhost:8000
 ```
 
 Evaluate and test:
@@ -53,7 +55,7 @@ python -m evals.run_eval               # full run, needs LLM_API_KEY
 pytest                                 # offline tests, no key or model download
 ```
 
-To use your own documents, put them in `data/docs` (or set `DOCS_DIR`) and run the ingest step again.
+To use your own documents, upload them in the page, or put them in `data/docs` (or set `DOCS_DIR`) and run the ingest step again.
 
 ## API
 
@@ -66,6 +68,16 @@ To use your own documents, put them in `data/docs` (or set `DOCS_DIR`) and run t
   "refused": false
 }
 ```
+
+Documents:
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/documents` | List indexed documents and their passage counts |
+| `POST` | `/documents` | Upload a PDF, `.md` or `.txt` file (up to 10 MB) and index it; re-uploading a name replaces the old version |
+| `DELETE` | `/documents/{name}` | Remove a document and its passages |
+
+Uploads are checked for type, size and readable text (scanned PDFs without a text layer are rejected with a clear message), and file names are cleaned so they can't escape the documents folder.
 
 `GET /health` returns the number of indexed chunks.
 
@@ -80,6 +92,6 @@ app/
   main.py        FastAPI app
   static/        single-page UI
 evals/           labelled questions and the evaluation script
-tests/           offline tests with a fake model
+tests/           offline tests (retrieval, guardrails, upload API) with a fake model
 data/docs/       sample documents (a fictional company handbook)
 ```
