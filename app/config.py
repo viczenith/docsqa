@@ -32,7 +32,7 @@ class Settings:
     chunk_overlap: int = int(os.getenv("CHUNK_OVERLAP", "60"))
     top_k: int = int(os.getenv("TOP_K", "3"))
     # Below this relevance score we refuse instead of guessing
-    min_relevance: float = float(os.getenv("MIN_RELEVANCE", "0.25"))
+    min_relevance: float = float(os.getenv("MIN_RELEVANCE", "0.1"))
 
 
 settings = Settings()
